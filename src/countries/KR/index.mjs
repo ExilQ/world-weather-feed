@@ -2,7 +2,8 @@
 import { readFileSync } from 'node:fs';
 import { getText } from '../../core/fetch.mjs';
 import { dirFromText } from '../../core/weather.mjs';
-import { collectAws, SAVED_STATIONS } from './aws.mjs';
+import { collectAws, collectAt, SAVED_STATIONS } from './aws.mjs';
+import { openMeteo, SOURCE as OPEN_METEO } from '../../adapters/open-meteo.mjs';
 
 const XML = 'https://www.kma.go.kr/XML/weather/sfc_web_map.xml';
 const TABLE = 'https://www.weather.go.kr/w/weather/land/city-obs.do';
@@ -125,5 +126,8 @@ export default {
     attribution: { text: '행정구역 경계: 통계청 SGIS(공공누리 1유형)를 vuski/admdongkor가 가공, CC BY 4.0. 이 피드에서 단순화함', url: 'https://github.com/vuski/admdongkor' },
     stations: SAVED_STATIONS,
     collect: collectAws,
+    collectAt,
+    history: { keepHours: 72, fillHours: 24, perRun: 4 },
+    forecast: { level: 'sgg', parent: 'sido', hours: 48, everyHours: 3, fetch: openMeteo, source: OPEN_METEO },
   },
 };

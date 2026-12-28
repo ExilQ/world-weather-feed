@@ -62,6 +62,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.ar
       const c = d.detail.coverage;
       console.log(`  관측소 ${c.total}곳: 최신 ${c.fresh} / 늦음 ${c.late} / 오래됨 ${c.stale} / 없음 ${c.missing}, 관측 ${d.detail.observed_at}`);
       for (const l of d.detail.levels) console.log(`  ${l.name} ${l.units}개: 잰 값 ${l.basis.measured} / 어림 ${l.basis.estimated} / 없음 ${l.basis.none}`);
+      const h = d.detail.history, w = d.detail.forecast;
+      if (h) console.log(h.error ? `  !! 지난 시각 실패: ${h.error}` : `  지난 시각 ${h.hours}개 (${h.from} ~ ${h.to}), 남은 빈 시각 ${h.waiting}${h.notes.length ? ', ' + h.notes.join(', ') : ''}`);
+      if (w) console.log(w.error ? `  !! 예보 실패: ${w.error}` : `  예보 ${w.units}개 단위${w.reused ? ' (지난번 것)' : ''}, 지금 관측과 견줌 ${JSON.stringify(w.check)}`);
       for (const p of d.detail.problems.slice(0, 15)) console.log(`  ! ${p}`);
     }
     if (d.summary?.rejected) console.log(`  AI 문장 버림: ${d.summary.rejected.join(' / ')}`);

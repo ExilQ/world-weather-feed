@@ -2,6 +2,8 @@
 import { cp, mkdir, readFile } from 'node:fs/promises';
 import { buildCountry, SCHEMA } from './build.mjs';
 import { assign, buildUnits, BASIS } from './units.mjs';
+import { updateHistory } from './history.mjs';
+import { updateForecast } from './forecast.mjs';
 
 const j = async (dir, p) => JSON.parse(await readFile(new URL(p, dir), 'utf8'));
 let cache = new Map();
@@ -68,6 +70,11 @@ export async function runUnits(cfg, { dir, now, io, doc, readJson, save }) {
   await cp(new URL('shapes', U.dir), `${dir}/shapes`, { recursive: true });
   await cp(new URL('old-codes.json', U.dir), `${dir}/old-codes.json`).catch(() => {});
   await save(`${dir}/stations.json`, st);
-  await save(`${dir}/levels.json`, { ...head, basis: BASIS, levels: [...levels, { ...U.places, units: st.places.length }], coverage: st.coverage, shapes_attribution: U.attribution, old_codes: 'old-codes.json' });
-  return { levels, coverage: st.coverage, observed_at: st.observed_at, problems: st.problems, collected: st.collected };
+  // 지난 시각과 예보는 덤이다. 실패해도 지금 값은 이미 저장됐고, 지난번 파일이 그대로 남는다.
+  const extra = {};
+  const step = async (k, f) => { try { extra[k] = await f(); } catch (e) { extra[k] = { error: String(e.message).slice(0, 200) }; } };
+  if (U.collectAt) await step('history', () => updateHistory(cfg, { dir, now, io, doc, units, shapes, readJson, save }));
+  if (U.forecast) await step('forecast', () => updateForecast(cfg, { dir, now, io, units, places: st.places, observed: built.levels[U.forecast.level], readJson, save }));
+  await save(`${dir}/levels.json`, { ...head, ...(U.collectAt && { history: 'history/index.json' }), ...(U.forecast && { forecast: 'forecast.json' }), basis: BASIS, levels: [...levels, { ...U.places, units: st.places.length }], coverage: st.coverage, shapes_attribution: U.attribution, old_codes: 'old-codes.json' });
+  return { ...extra, levels, coverage: st.coverage, observed_at: st.observed_at, problems: st.problems, collected: st.collected };
 }

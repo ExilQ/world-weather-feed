@@ -71,4 +71,10 @@ export async function collectAws(io = {}, now = Date.now()) {
   if (!stations || stations.length < 500) { if (observations.length) notes.push('관측소 목록을 못 읽어 저장해 둔 목록을 씀'); stations = null; }
   return { observations, sources, notes, stations };
 }
+// 지난 정시의 값.
+export async function collectAt(io, t) {
+  const got = await collectAws(io, t + 3 * 60000);
+  got.observations = got.observations.filter((o) => Date.parse(o.observed_at) === t);
+  return got;
+}
 export const SAVED_STATIONS = JSON.parse(readFileSync(new URL('./aws-stations.json', import.meta.url), 'utf8'));

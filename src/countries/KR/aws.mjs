@@ -46,35 +46,43 @@ export function parseAws(html) {
     rows.push({ station: id, name: name.replace(/\s*\*$/, ''), observed_at, sources: ['kma-aws'], temp_c: num(ta), feels_like_c: num(feels), humidity_pct: num(hm), wind_dir_deg: dirFromText(wd), wind_ms: num(ws), rain_day_mm: num(rain) });
   }
   if (!rows.length) throw new Error('상세관측 표가 비어 있음');
+  // 기상청 쪽 응답이 늦으면 관측소 이름만 있고 값이 모두 '-'인 쪽이 온다(같은 분을 다시 물어도 그대로다)
+  if (!rows.some((r) => r.temp_c != null)) throw new Error('상세관측 값이 모두 비어 있음');
   return { observed_at, rows };
 }
 const kstMinute = (ms) => { const d = new Date(ms + 9 * 3600000).toISOString(); return `${d.slice(0, 10).replaceAll('-', '.')} ${d.slice(11, 16)}`; };
 
-export async function collectAws(io = {}, now = Date.now()) {
+// minutes: 차례로 물어볼 시각들. 앞의 것이 비어 있거나 실패하면 다음 분을 묻는다.
+async function collectMinutes(io = {}, minutes) {
   const get = io.getText ?? getText;
-  // 막 지난 분은 아직 덜 모였을 수 있어 3분 전 값을 본다
-  const tm = encodeURIComponent(kstMinute(now - 3 * 60000));
   const observations = [], sources = [], bad = [];
-  let stations = null;
+  let stations = null, first = true;
   for (const s of SIDO) {
-    if (s !== SIDO[0]) await new Promise((r) => setTimeout(r, io.waitMs ?? 500));
-    const url = `${PAGE}?db=MINDB_01M&tm=${tm}&stnId=0&sidoCode=${s}00000000&sort=&config=`;
-    try {
-      const html = await get(url);
-      const r = parseAws(html);
-      observations.push(...r.rows);
-      stations ??= parseStations(html);
-      sources.push({ id: `kma-aws-${s}`, ok: true, observed_at: r.observed_at, count: r.rows.length });
-    } catch (e) { bad.push(s); sources.push({ id: `kma-aws-${s}`, ok: false, error: String(e.message).slice(0, 200) }); }
+    let done = null, why = '';
+    for (const m of minutes) {
+      if (!first) await new Promise((r) => setTimeout(r, io.waitMs ?? 500));
+      first = false;
+      try {
+        const html = await get(`${PAGE}?db=MINDB_01M&tm=${encodeURIComponent(kstMinute(m))}&stnId=0&sidoCode=${s}00000000&sort=&config=`);
+        stations ??= parseStations(html);
+        done = parseAws(html);
+        break;
+      } catch (e) { why = String(e.message).slice(0, 200); if (!/비어 있음/.test(why)) break; }
+    }
+    if (done) { observations.push(...done.rows); sources.push({ id: `kma-aws-${s}`, ok: true, observed_at: done.observed_at, count: done.rows.length }); }
+    else { bad.push(s); sources.push({ id: `kma-aws-${s}`, ok: false, error: why }); }
   }
   const notes = bad.length ? [`상세관측을 못 받은 시·도: ${bad.map((s) => region[s]).join(', ')}`] : [];
   if (!stations || stations.length < 500) { if (observations.length) notes.push('관측소 목록을 못 읽어 저장해 둔 목록을 씀'); stations = null; }
   return { observations, sources, notes, stations };
 }
-// 지난 정시의 값.
+const MIN = 60000;
+// 막 지난 분은 아직 덜 모였을 수 있어 3분 전 값부터 본다
+export const collectAws = (io, now = Date.now()) => collectMinutes(io, [3, 4, 5].map((m) => now - m * MIN));
+// 지난 정시의 값. 정시 쪽이 비어 있으면 3분 뒤까지의 값을 쓴다.
 export async function collectAt(io, t) {
-  const got = await collectAws(io, t + 3 * 60000);
-  got.observations = got.observations.filter((o) => Date.parse(o.observed_at) === t);
+  const got = await collectMinutes(io, [0, 1, 2, 3].map((m) => t + m * MIN));
+  got.observations = got.observations.filter((o) => { const d = Date.parse(o.observed_at) - t; return d >= 0 && d <= 3 * MIN; });
   return got;
 }
 export const SAVED_STATIONS = JSON.parse(readFileSync(new URL('./aws-stations.json', import.meta.url), 'utf8'));

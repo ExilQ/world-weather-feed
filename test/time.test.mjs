@@ -42,6 +42,13 @@ test('지난 정시 파일: 네 시각씩 거꾸로 채우고, 정확히 그 시
   await runCountry(cfg, { out, now: NOW + 5 * 60000, io: world() });
   ix = read(`${D}/index.json`); assert.ok(ix.hours.length >= 4); assert.ok(ix.files.every((x) => x.tries <= 3));
 });
+test('정시 쪽이 비어 있으면 바로 뒤 분의 값을 쓰고, 다 비면 일부라고 적는다', async () => {
+  const out = tmp(), w = world(), g = w.getText, blank = (h) => h.replace(/(<td class="aws-table-col-default">)-?[\d.]+(<\/td>)/g, (m, a, b, i, all) => (/^\s*<td class="aws-table-col-default S/.test(all.slice(i + m.length)) ? m : `${a}-${b}`));
+  w.getText = async (u) => { const h = await g(u); return u.includes('aws-obs') && (/%3A00&/.test(u) || (u.includes('2100') && u.includes('sidoCode=51'))) ? blank(h) : h; };
+  const d = await runCountry(cfg, { out, now: NOW, io: w }), D = `${out}/v1/KR/history`;
+  assert.equal(d.detail.history.error, undefined);
+  const x = read(`${D}/2026122821.json`); assert.equal(x.observed_at, '2026-12-28T21:00:00+09:00'); assert.equal(x.read_until_min, 1); assert.equal(x.units.find((u) => u.id === '11').basis, 'measured');
+});
 test('72시간이 지난 파일은 지우고, 자정과 날짜가 맞다', async () => {
   const out = tmp(), D = `${out}/v1/KR/history`;
   await runCountry(cfg, { out, now: NOW, io: world() });

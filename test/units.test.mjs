@@ -52,6 +52,9 @@ test('단위별 값: 잰 값과 어림 값을 구분하고, 멀면 지어내지 
     if (u.basis === 'estimated') assert.ok(u.nearest_km <= 40 && u.stations.length);
     if (u.basis === 'measured') assert.ok(u.station_count > 0);
   }
+  // 산꼭대기 값이 도시 값을 끌어내리지 않고, 고원 마을은 제 관측소 값을 쓴다
+  const gwanak = sgg.find((u) => u.name === '관악구'); assert.ok(!gwanak.stations.includes('KR-116'), gwanak.stations.join());
+  const dgr = read(`${K}/units/emd/51.json`).units.find((u) => u.name === '대관령면'); assert.deepEqual([dgr.basis, dgr.stations], ['measured', ['KR-100', 'KR-318']]);
   // 상세관측을 못 받은 시·도도 전국 자료 97곳의 값은 남는다
   assert.equal(sido.find((u) => u.name === '부산').basis, 'measured');
   assert.ok(d.detail.problems.some((p) => p.includes('부산')));

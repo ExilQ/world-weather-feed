@@ -19,7 +19,7 @@ export function toStation(x) {
     id: x.awsId, name: String(x.nameKo).replace(/\s*\*$/, ''), name_en: String(x.nameEn ?? '').replace(/\s*\*$/, '') || undefined,
     region: region[String(x.dongCode).slice(0, 2)] ?? '', lat, lon, height_m: Number(x.height) || 0, kind: KIND[x.stnSp] ?? '기타',
     unit_hint: { parent: String(x.dongCode ?? '').slice(0, 5), name: addr.split(' ').find((w) => /[읍면]$/.test(w)) },
-    address: addr.replace(/^\(산지\)/, ''), legal_dong: String(x.dongCode ?? ''), highland: addr.startsWith('(산지)'), offshore: x.stnSp === 'OA',
+    address: addr.replace(/^\(산지\)/, ''), legal_dong: String(x.dongCode ?? ''), highland: addr.startsWith('(산지)') || Number(x.height) >= 600 || /\(레\)$/.test(x.nameKo), offshore: x.stnSp === 'OA',
     // 기상청이 '관측환경 개선 예정이라 기온 활용에 주의'라고 적은 종류. 지역 값 계산에는 쓰지 않는다.
     ...(x.stnSp === 'SW' && { caution: true }),
   };

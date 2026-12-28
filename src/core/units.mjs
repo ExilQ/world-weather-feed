@@ -70,7 +70,10 @@ export function buildUnits({ units, levels, places, unitOf, neighbors = 5, maxKm
   const out = {};
   for (const lv of levels) out[lv] = units[lv].map((u) => {
     const own = inside.get(u.id) ?? [];
-    const low = own.filter(plain);
+    // 같은 지역이라도 가장 낮은 관측소보다 300m 넘게 높은 곳은 뺀다. 산지 관측소뿐인 고원 마을(대관령면 등)은 그 가운데 낮은 곳을 쓴다.
+    const near0 = (list, gap) => { const h = Math.min(...list.map((p) => p.height_m ?? 0)); return list.filter((p) => (p.height_m ?? 0) <= h + gap); };
+    const plains = own.filter(plain), hills = own.filter((p) => p.highland && !p.offshore && !p.caution && (p.height_m ?? 0) < 900);
+    const low = plains.length ? near0(plains, 300) : hills.length ? near0(hills, 200) : [];
     let v = EMPTY, basis = 'none', used = [];
     if (low.length) { v = fromStations(low); basis = 'measured'; used = low; }
     else {

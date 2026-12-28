@@ -14,7 +14,7 @@ export async function updateHistory(cfg, { dir, now, io, doc, units, shapes, rea
   const base = `${dir}/history`;
   await mkdir(base, { recursive: true });
   const old = (await readJson(`${base}/index.json`))?.files ?? [];
-  const have = new Map(old.filter((f) => f.v === 2 && Date.parse(f.hour) > now - C.keepHours * H).map((f) => [Date.parse(f.hour), f]));
+  const have = new Map(old.filter((f) => f.v === 3 && Date.parse(f.hour) > now - C.keepHours * H).map((f) => [Date.parse(f.hour), f]));
   const main = Date.parse(doc.observed_at ?? 0), top = Math.floor((now - 10 * 60000) / H) * H;
   const want = [];
   for (let i = 0; i < C.fillHours; i++) {
@@ -32,7 +32,7 @@ export async function updateHistory(cfg, { dir, now, io, doc, units, shapes, rea
     const st = buildCountry({ ...cfg, stations: [...list.values()] }, got, null, t);
     const info = new Map([...list.values()].map((s) => [`${cfg.code}-${s.id}`, s]));
     const sky = new Map(main === t ? doc.places.filter((p) => p.status !== 'missing' && p.weather.code !== 'unknown').map((p) => [p.id, p.weather]) : []);
-    for (const p of st.places) { const s = info.get(p.id); for (const k of ['highland', 'offshore', 'caution', 'unit_hint']) if (s[k]) p[k] = s[k]; if (sky.has(p.id)) p.weather = { ...p.weather, ...sky.get(p.id) }; }
+    for (const p of st.places) { const s = info.get(p.id); for (const k of ['highland', 'offshore', 'caution', 'unit_hint', 'height_m']) if (s[k]) p[k] = s[k]; if (sky.has(p.id)) p.weather = { ...p.weather, ...sky.get(p.id) }; }
     const all = U.levels.map((l) => l.id), last = all.at(-1);
     const b = buildUnits({ units, levels: all, places: st.places, unitOf: assign(st.places, units[last], shapes) });
     const partial = got.sources.some((s) => !s.ok), hour = isoAt(t, cfg.timezone);
@@ -41,7 +41,7 @@ export async function updateHistory(cfg, { dir, now, io, doc, units, shapes, rea
       schema: SCHEMA, country: cfg.code, observed_at: hour, ...(partial && { partial: true }), ...(late && { read_until_min: late }), attribution: cfg.attribution,
       units: C.levels.flatMap((l) => b.levels[l]).map((u) => ({ id: u.id, basis: u.basis, temp_c: u.temp_c, rain_day_mm: u.rain_day_mm, wind_ms: u.wind_ms, wind_dir_deg: u.wind_dir_deg, humidity_pct: u.humidity_pct, icon: u.weather.code === 'unknown' ? null : u.weather.icon })),
     });
-    have.set(t, { v: 2, hour, file: `${hourKey(t, cfg.timezone)}.json`, ...(partial && { partial: true }), tries });
+    have.set(t, { v: 3, hour, file: `${hourKey(t, cfg.timezone)}.json`, ...(partial && { partial: true }), tries });
   }
   const files = [...have.entries()].sort((a, b) => a[0] - b[0]).map(([, f]) => f);
   await save(`${base}/index.json`, { schema: SCHEMA, country: cfg.code, hours: files.map((f) => f.hour), files, keep_hours: C.keepHours });

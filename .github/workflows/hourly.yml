@@ -1,0 +1,47 @@
+name: hourly-weather
+on:
+  schedule:
+    # 매시 정각은 GitHub이 붐벼 늦거나 빠질 수 있어 17분에 돌리고, 기상청 자료가 늦게 올라온 경우를 위해 47분에 한 번 더 확인한다.
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hourly-weather
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: 지난 결과 가져오기
+        run: |
+          mkdir -p out
+          if git fetch --depth=1 origin data; then git archive FETCH_HEAD | tar -x -C out; fi
+      - name: AI 도구 설치 (열쇠가 있을 때만)
+        if: env.HAS_KEY == 'true'
+        run: npm install --no-audit --no-fund --no-save @anthropic-ai/sdk@1.25.0
+      - name: 모으고 정리하기
+        id: run
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OUT_DIR: out
+        run: node src/run.mjs
+      - name: 결과 올리기 (data 가지에 최신본 하나만)
+        run: |
+          cd out
+          rm -rf .git && git init -q -b data
+          git config user.name weather-bot
+          git config user.email weather-bot@users.noreply.github.com
+          touch .nojekyll
+          git add -A && git commit -qm "weather $(date -u +%FT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+      - name: 수집 실패 알리기
+        if: steps.run.outcome == 'failure'
+        run: exit 1

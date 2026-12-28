@@ -1,0 +1,22 @@
+name: probe
+on: { push: { branches: [probe] } }
+permissions: { contents: write }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          mkdir o && cd o
+          UA='world-weather-feed/0.1 (hourly public weather collector)'
+          g(){ curl -sS -m 40 -A "$UA" -w "$1 %{http_code} %{size_download} %{time_total}\n" -o "$1" "$2" | tee -a log.txt; sleep 1; }
+          g city.html 'https://www.weather.go.kr/w/weather/land/city-obs.do'
+          g sfc.xml 'https://www.kma.go.kr/XML/weather/sfc_web_map.xml'
+          TM=$(TZ=Asia/Seoul date -d '-3 min' '+%Y.%m.%d%%20%H%%3A%M')
+          g aws-default.html 'https://www.weather.go.kr/w/weather/land/aws-obs.do'
+          for c in 0 11 12 26 27 28 30 31 36 41 43 44 47 48 50 51 52; do
+            [ $c = 0 ] && s=0 || s=${c}00000000
+            g aws-$c.html "https://www.weather.go.kr/w/weather/land/aws-obs.do?db=MINDB_01M&tm=$TM&stnId=0&sidoCode=$s&sort=&config="
+          done
+          git init -q -b probe-out . && git config user.name weather-bot && git config user.email weather-bot@users.noreply.github.com
+          git add -A && git commit -qm probe && git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe-out

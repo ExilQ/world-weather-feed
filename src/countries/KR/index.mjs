@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { getText } from '../../core/fetch.mjs';
 import { dirFromText } from '../../core/weather.mjs';
+import { collectAws, SAVED_STATIONS } from './aws.mjs';
 
 const XML = 'https://www.kma.go.kr/XML/weather/sfc_web_map.xml';
 const TABLE = 'https://www.weather.go.kr/w/weather/land/city-obs.do';
@@ -72,7 +73,7 @@ export function parseTable(html) {
   }
   if (rows.length < 30) throw new Error(`도시별관측 표에 지점이 ${rows.length}곳뿐`);
   // 표 머리글이 바뀌면 칸을 잘못 읽게 되므로 순서를 확인
-  const heads = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, '').replace(/\s+/g, '');
+  const heads = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>|&nbsp;|&#160;/g, '').replace(/\s+/g, '');
   if (!/현재기온이슬점온도체감온도일강수(mm)?적설(cm)?습도(%)?풍향풍속(m\/s)?해면기압/.test(heads)) throw new Error('도시별관측 표의 머리글이 바뀜');
   return { observed_at, rows };
 }
@@ -111,5 +112,18 @@ export default {
     const x = await one('kma-xml', XML, parseXml);
     const t = await one('kma-table', TABLE, parseTable);
     return { ...merge(x, t), sources };
+  },
+  // 확대하면 더 잘게 보이는 단위. 값은 src/core/units.mjs가 만든다.
+  units: {
+    levels: [
+      { id: 'sido', name: '시·도', zoom: [0, 7], values: 'units/sido.json', shapes: 'shapes/sido.json' },
+      { id: 'sgg', name: '시·군·구', zoom: [8, 10], values: 'units/sgg.json', shapes: 'shapes/sgg.json' },
+      { id: 'emd', name: '읍·면·동', zoom: [11, 13], values: 'units/emd/{sido}.json', shapes: 'shapes/emd/{sido}.json', split_by: 'sido', split_len: 2 },
+    ],
+    places: { id: 'station', name: '관측소', zoom: [12, 22], values: 'stations.json' },
+    dir: new URL('./', import.meta.url),
+    attribution: { text: '행정구역 경계: 통계청 SGIS(공공누리 1유형)를 vuski/admdongkor가 가공, CC BY 4.0. 이 피드에서 단순화함', url: 'https://github.com/vuski/admdongkor' },
+    stations: SAVED_STATIONS,
+    collect: collectAws,
   },
 };

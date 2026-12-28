@@ -15,7 +15,7 @@ import { getText } from '../src/core/fetch.mjs';
 const f = (n) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8');
 const XML = f('kma-20261228-20.xml'), TABLE = f('kma-table-20261228-20.html'), METAR = f('metar-20261228.json');
 const T = Date.parse('2026-12-28T20:12:00+09:00'), H = 3600000;
-const io = (x, t) => ({ getText: async (u) => { const v = u.includes('/XML/') ? x : u.includes('metar') ? METAR : t; if (v instanceof Error) throw v; return v; } });
+const io = (x, t) => ({ waitMs: 0, getText: async (u) => { const v = u.includes('/XML/') ? x : u.includes('metar') ? METAR : t; if (v instanceof Error) throw v; return v; } });
 const tmp = () => mkdtempSync(`${tmpdir()}/wf-`);
 const at = (h) => XML.replace('hour="20"', `hour="${h}"`), tableAt = (h) => TABLE.replaceAll('28.20:00', `28.${h}:00`);
 const down = new Error('HTTP 503');

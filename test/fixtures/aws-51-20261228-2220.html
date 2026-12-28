@@ -1,0 +1,1391 @@
+<span id="aws-data-name">매분 관측자료</span> 
+<small id="aws-data-tm">2026.12.28 22:20</small>
+<a href="https://www.weather.go.kr/wnuri_help/html/observation/aws-obs.jsp" data-role="aws-table-guide" target="_blank" title="새창열림">안내</a>
+</h2>
+<div class="aws-unit-wrap">
+<span id="aws-config-select-wrap" style="display:none" >보기:
+<select name="config-select" id="aws-config-select">
+<option value="">기본요소</option>
+<option value="full">확장요소</option>
+</select>
+</span>
+<span>풍속 단위:
+<select name="wind-unit-select" id="aws-wind-unit-select">
+<option value="m/s">m/s</option>
+<option value="km/h">km/h</option>
+</select>
+</span>
+</div>	
+</div>
+<div class="aws-table-body cmp-sticky-scroll" id="aws-data-holder">
+<table summary="지점별 문숫자" class="table-col-sticky">
+<caption>매분관측 문숫자</caption>
+<thead>
+<tr>
+<th scope="col" class="aws-table-col-default">
+<span>번호</span>
+<span>
+<a href="#" class="sym-btn sym-arrow-down" data-role="aws-data-sort" data-sort="awsStnId/asc" title="내림차순">내림차순</a>
+<a href="#" class="sym-btn sym-arrow-up" data-role="aws-data-sort" data-sort="awsStnId/desc" title="오름차순">오름차순</a>
+</span>
+</th>
+<th scope="col" class="aws-table-col-default">
+<span>지점</span>
+<span>
+<a href="#" class="sym-btn sym-arrow-down" data-role="aws-data-sort" data-sort="awsStnName/asc" title="내림차순">내림차순</a>
+<a href="#" class="sym-btn sym-arrow-up" data-role="aws-data-sort" data-sort="awsStnName/desc" title="오름차순">오름차순</a>
+</span>
+</th>
+<th scope="col" class="aws-table-col-default">고도<br/>(m)</th>
+<!--<th scope="col" class="aws-table-col-default">강수<br/>유무</th>-->
+<th scope="col" class="aws-table-col-default">일강수<br/>(mm)</th>
+<th scope="col" class="aws-table-col-default">기온<br>(℃)</th>
+<th scope="col" class="aws-table-col-default">체감온도<br>(℃)</th>
+<th scope="col" class="aws-table-col-default">10분풍향</th>
+<th scope="col" class="aws-table-col-default">10분풍속<br><em data-role="aws-wind-unit">m/s</em></th>
+<th scope="col" class="aws-table-col-default">습도<br>(%)</th>
+<th scope="col" class="aws-table-col-auto">위치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="aws-table-col-default">90</td>
+<td class="aws-table-col-default SP04"><a href="#" data-role="aws-data-item-select" data-aws-id="90" data-nake-ko="속초">속초</a></td>
+<td class="aws-table-col-default">18</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">0.2</td>
+<td class="aws-table-col-default">-2.8</td>
+<td class="aws-table-col-default">서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">2.5</span></td>
+<td class="aws-table-col-default">29</td>
+<td title="강원특별자치도 고성군 토성면 봉포리" class="aws-table-col-auto"><span>강원특별자치도 고성군 토성면 봉포리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">92</td>
+<td class="aws-table-col-default SP02"><a href="#" data-role="aws-data-item-select" data-aws-id="92" data-nake-ko="양양(공)">양양(공)</a></td>
+<td class="aws-table-col-default">75</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-0.2</td>
+<td class="aws-table-col-default">-4.2</td>
+<td class="aws-table-col-default">북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">3.5</span></td>
+<td class="aws-table-col-default">37</td>
+<td title="강원특별자치도 양양군 손양면 동호리" class="aws-table-col-auto"><span>강원특별자치도 양양군 손양면 동호리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">93</td>
+<td class="aws-table-col-default SP04"><a href="#" data-role="aws-data-item-select" data-aws-id="93" data-nake-ko="북춘천">북춘천</a></td>
+<td class="aws-table-col-default">96</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">2.9</td>
+<td class="aws-table-col-default">-8.8</td>
+<td class="aws-table-col-default">-8.8</td>
+<td class="aws-table-col-default">북</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.5</span></td>
+<td class="aws-table-col-default">89</td>
+<td title="강원특별자치도 춘천시 신북읍 산천리" class="aws-table-col-auto"><span>강원특별자치도 춘천시 신북읍 산천리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">95</td>
+<td class="aws-table-col-default SP04"><a href="#" data-role="aws-data-item-select" data-aws-id="95" data-nake-ko="철원">철원</a></td>
+<td class="aws-table-col-default">155</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">1.0</td>
+<td class="aws-table-col-default">-8.6</td>
+<td class="aws-table-col-default">-8.6</td>
+<td class="aws-table-col-default">북동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.7</span></td>
+<td class="aws-table-col-default">92</td>
+<td title="강원특별자치도 철원군 갈말읍 군탄리" class="aws-table-col-auto"><span>강원특별자치도 철원군 갈말읍 군탄리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">100</td>
+<td class="aws-table-col-default SP04"><a href="#" data-role="aws-data-item-select" data-aws-id="100" data-nake-ko="대관령">대관령</a></td>
+<td class="aws-table-col-default">772</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-6.6</td>
+<td class="aws-table-col-default">-13.0</td>
+<td class="aws-table-col-default">서북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">4.8</span></td>
+<td class="aws-table-col-default">67</td>
+<td title="(산지)강원특별자치도 평창군 대관령면 횡계리" class="aws-table-col-auto"><span>(산지)강원특별자치도 평창군 대관령면 횡계리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">101</td>
+<td class="aws-table-col-default SP04"><a href="#" data-role="aws-data-item-select" data-aws-id="101" data-nake-ko="춘천">춘천</a></td>
+<td class="aws-table-col-default">76</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">2.1</td>
+<td class="aws-table-col-default">-5.7</td>
+<td class="aws-table-col-default">-5.7</td>
+<td class="aws-table-col-default">남동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1</span></td>
+<td class="aws-table-col-default">83</td>
+<td title="강원특별자치도 춘천시 우두동" class="aws-table-col-auto"><span>강원특별자치도 춘천시 우두동</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">104</td>
+<td class="aws-table-col-default SP04"><a href="#" data-role="aws-data-item-select" data-aws-id="104" data-nake-ko="북강릉">북강릉</a></td>
+<td class="aws-table-col-default">75</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-1.1</td>
+<td class="aws-table-col-default">-1.1</td>
+<td class="aws-table-col-default">북북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.6</span></td>
+<td class="aws-table-col-default">45</td>
+<td title="강원특별자치도 강릉시 사천면 방동리" class="aws-table-col-auto"><span>강원특별자치도 강릉시 사천면 방동리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">105</td>
+<td class="aws-table-col-default SP04"><a href="#" data-role="aws-data-item-select" data-aws-id="105" data-nake-ko="강릉">강릉</a></td>
+<td class="aws-table-col-default">27</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">1.6</td>
+<td class="aws-table-col-default">-1.7</td>
+<td class="aws-table-col-default">남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">3.1</span></td>
+<td class="aws-table-col-default">40</td>
+<td title="강원특별자치도 강릉시 용강동" class="aws-table-col-auto"><span>강원특별자치도 강릉시 용강동</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">106</td>
+<td class="aws-table-col-default SP04"><a href="#" data-role="aws-data-item-select" data-aws-id="106" data-nake-ko="동해">동해</a></td>
+<td class="aws-table-col-default">40</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">1.8</td>
+<td class="aws-table-col-default">-2.3</td>
+<td class="aws-table-col-default">서북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">4.4</span></td>
+<td class="aws-table-col-default">37</td>
+<td title="강원특별자치도 동해시 용정동" class="aws-table-col-auto"><span>강원특별자치도 동해시 용정동</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">114</td>
+<td class="aws-table-col-default SP04"><a href="#" data-role="aws-data-item-select" data-aws-id="114" data-nake-ko="원주">원주</a></td>
+<td class="aws-table-col-default">150</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">0.2</td>
+<td class="aws-table-col-default">-0.1</td>
+<td class="aws-table-col-default">-1.9</td>
+<td class="aws-table-col-default">서북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.5</span></td>
+<td class="aws-table-col-default">62</td>
+<td title="강원특별자치도 원주시 명륜동" class="aws-table-col-auto"><span>강원특별자치도 원주시 명륜동</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">121</td>
+<td class="aws-table-col-default SP04"><a href="#" data-role="aws-data-item-select" data-aws-id="121" data-nake-ko="영월">영월</a></td>
+<td class="aws-table-col-default">241</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-1.9</td>
+<td class="aws-table-col-default">-1.9</td>
+<td class="aws-table-col-default">서북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.1</span></td>
+<td class="aws-table-col-default">64</td>
+<td title="강원특별자치도 영월군 영월읍 하송리" class="aws-table-col-auto"><span>강원특별자치도 영월군 영월읍 하송리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">211</td>
+<td class="aws-table-col-default SP04"><a href="#" data-role="aws-data-item-select" data-aws-id="211" data-nake-ko="인제">인제</a></td>
+<td class="aws-table-col-default">202</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">2.8</td>
+<td class="aws-table-col-default">-7.2</td>
+<td class="aws-table-col-default">-7.2</td>
+<td class="aws-table-col-default">남동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0</span></td>
+<td class="aws-table-col-default">86</td>
+<td title="강원특별자치도 인제군 인제읍 남북리" class="aws-table-col-auto"><span>강원특별자치도 인제군 인제읍 남북리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">212</td>
+<td class="aws-table-col-default SP04"><a href="#" data-role="aws-data-item-select" data-aws-id="212" data-nake-ko="홍천">홍천</a></td>
+<td class="aws-table-col-default">140</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">0.7</td>
+<td class="aws-table-col-default">-4.3</td>
+<td class="aws-table-col-default">-4.3</td>
+<td class="aws-table-col-default">남동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.4</span></td>
+<td class="aws-table-col-default">77</td>
+<td title="강원특별자치도 홍천군 홍천읍 연봉리" class="aws-table-col-auto"><span>강원특별자치도 홍천군 홍천읍 연봉리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">216</td>
+<td class="aws-table-col-default SP04"><a href="#" data-role="aws-data-item-select" data-aws-id="216" data-nake-ko="태백">태백</a></td>
+<td class="aws-table-col-default">714</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">0.3</td>
+<td class="aws-table-col-default">-4.3</td>
+<td class="aws-table-col-default">-4.3</td>
+<td class="aws-table-col-default">서남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.1</span></td>
+<td class="aws-table-col-default">61</td>
+<td title="(산지)강원특별자치도 태백시 황지동" class="aws-table-col-auto"><span>(산지)강원특별자치도 태백시 황지동</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">217</td>
+<td class="aws-table-col-default SP04"><a href="#" data-role="aws-data-item-select" data-aws-id="217" data-nake-ko="정선군">정선군</a></td>
+<td class="aws-table-col-default">312</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">0.2</td>
+<td class="aws-table-col-default">-0.9</td>
+<td class="aws-table-col-default">-3.3</td>
+<td class="aws-table-col-default">남남동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.8</span></td>
+<td class="aws-table-col-default">52</td>
+<td title="강원특별자치도 정선군 정선읍 애산리" class="aws-table-col-auto"><span>강원특별자치도 정선군 정선읍 애산리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">310</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="310" data-nake-ko="궁촌">궁촌</a></td>
+<td class="aws-table-col-default">14</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-1.4</td>
+<td class="aws-table-col-default">-3.5</td>
+<td class="aws-table-col-default">남</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.6</span></td>
+<td class="aws-table-col-default">58</td>
+<td title="강원특별자치도 삼척시 근덕면 궁촌리" class="aws-table-col-auto"><span>강원특별자치도 삼척시 근덕면 궁촌리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">318</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="318" data-nake-ko="평창용산">평창용산</a></td>
+<td class="aws-table-col-default">852</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">0.5</td>
+<td class="aws-table-col-default">-6.8</td>
+<td class="aws-table-col-default">-6.8</td>
+<td class="aws-table-col-default">남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.1</span></td>
+<td class="aws-table-col-default">67</td>
+<td title="(산지)강원특별자치도 평창군 대관령면 용산리" class="aws-table-col-auto"><span>(산지)강원특별자치도 평창군 대관령면 용산리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">320</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="320" data-nake-ko="향로봉">향로봉</a></td>
+<td class="aws-table-col-default">1264</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-9.4</td>
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">-</span></td>
+<td class="aws-table-col-default">84</td>
+<td title="(산지)강원특별자치도 고성군 수동면 상원리" class="aws-table-col-auto"><span>(산지)강원특별자치도 고성군 수동면 상원리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">321</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="321" data-nake-ko="원통">원통</a></td>
+<td class="aws-table-col-default">254</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">1.5</td>
+<td class="aws-table-col-default">-6.9</td>
+<td class="aws-table-col-default">-6.9</td>
+<td class="aws-table-col-default">서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.3</span></td>
+<td class="aws-table-col-default">75</td>
+<td title="(산지)강원특별자치도 인제군 북면 원통리" class="aws-table-col-auto"><span>(산지)강원특별자치도 인제군 북면 원통리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">322</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="322" data-nake-ko="상서">상서</a></td>
+<td class="aws-table-col-default">223</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">1.0</td>
+<td class="aws-table-col-default">-11.4</td>
+<td class="aws-table-col-default">-15.2</td>
+<td class="aws-table-col-default">북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.7</span></td>
+<td class="aws-table-col-default">92</td>
+<td title="강원특별자치도 화천군 상서면 산양리" class="aws-table-col-auto"><span>강원특별자치도 화천군 상서면 산양리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">323</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="323" data-nake-ko="마현">마현</a></td>
+<td class="aws-table-col-default">276</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">0.5</td>
+<td class="aws-table-col-default">-11.8</td>
+<td class="aws-table-col-default">-11.8</td>
+<td class="aws-table-col-default">동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.6</span></td>
+<td class="aws-table-col-default">89</td>
+<td title="강원특별자치도 철원군 근남면 마현리" class="aws-table-col-auto"><span>강원특별자치도 철원군 근남면 마현리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">332</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="332" data-nake-ko="등봉">등봉</a></td>
+<td class="aws-table-col-default">49</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-2.5</td>
+<td class="aws-table-col-default">-2.5</td>
+<td class="aws-table-col-default">북</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.6</span></td>
+<td class="aws-table-col-default">61</td>
+<td title="강원특별자치도 삼척시 등봉동" class="aws-table-col-auto"><span>강원특별자치도 삼척시 등봉동</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">333</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="333" data-nake-ko="동해심곡">동해심곡</a></td>
+<td class="aws-table-col-default">16</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">1.6</td>
+<td class="aws-table-col-default">-2.6</td>
+<td class="aws-table-col-default">서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">4.4</span></td>
+<td class="aws-table-col-default">39</td>
+<td title="강원특별자치도 동해시 심곡동" class="aws-table-col-auto"><span>강원특별자치도 동해시 심곡동</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">334</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="334" data-nake-ko="중앙 *">중앙 *</a></td>
+<td class="aws-table-col-default">24</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">1.4</td>
+<td class="aws-table-col-default">-2.4</td>
+<td class="aws-table-col-default">서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">3.7</span></td>
+<td class="aws-table-col-default">24</td>
+<td title="강원특별자치도 속초시 중앙동" class="aws-table-col-auto"><span>강원특별자치도 속초시 중앙동</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">335</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="335" data-nake-ko="횡성강림">횡성강림</a></td>
+<td class="aws-table-col-default">408</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-3.5</td>
+<td class="aws-table-col-default">-3.5</td>
+<td class="aws-table-col-default">북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.5</span></td>
+<td class="aws-table-col-default">67</td>
+<td title="강원특별자치도 횡성군 강림면 강림리" class="aws-table-col-auto"><span>강원특별자치도 횡성군 강림면 강림리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">336</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="336" data-nake-ko="매일 *">매일 *</a></td>
+<td class="aws-table-col-default">211</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">0.5</td>
+<td class="aws-table-col-default">-6.9</td>
+<td class="aws-table-col-default">-6.9</td>
+<td class="aws-table-col-default">북동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.3</span></td>
+<td class="aws-table-col-default">77</td>
+<td title="강원특별자치도 횡성군 갑천면 매일리" class="aws-table-col-auto"><span>강원특별자치도 횡성군 갑천면 매일리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">337</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="337" data-nake-ko="우항 *">우항 *</a></td>
+<td class="aws-table-col-default">202</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-3.5</td>
+<td class="aws-table-col-default">-3.5</td>
+<td class="aws-table-col-default">북북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.5</span></td>
+<td class="aws-table-col-default">67</td>
+<td title="강원특별자치도 횡성군 우천면 우항리" class="aws-table-col-auto"><span>강원특별자치도 횡성군 우천면 우항리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">338</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="338" data-nake-ko="둔내">둔내</a></td>
+<td class="aws-table-col-default">486</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">0.5</td>
+<td class="aws-table-col-default">-8.0</td>
+<td class="aws-table-col-default">-8.0</td>
+<td class="aws-table-col-default">남</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.2</span></td>
+<td class="aws-table-col-default">85</td>
+<td title="강원특별자치도 횡성군 둔내면 우용리" class="aws-table-col-auto"><span>강원특별자치도 횡성군 둔내면 우용리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">339</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="339" data-nake-ko="서원">서원</a></td>
+<td class="aws-table-col-default">251</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">0.5</td>
+<td class="aws-table-col-default">-6.3</td>
+<td class="aws-table-col-default">-6.3</td>
+<td class="aws-table-col-default">동북동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.1</span></td>
+<td class="aws-table-col-default">85</td>
+<td title="강원특별자치도 횡성군 서원면 압곡리" class="aws-table-col-auto"><span>강원특별자치도 횡성군 서원면 압곡리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">340</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="340" data-nake-ko="공근">공근</a></td>
+<td class="aws-table-col-default">138</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-6.6</td>
+<td class="aws-table-col-default">-6.6</td>
+<td class="aws-table-col-default">북북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.4</span></td>
+<td class="aws-table-col-default">93</td>
+<td title="강원특별자치도 횡성군 공근면 매곡리" class="aws-table-col-auto"><span>강원특별자치도 횡성군 공근면 매곡리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">345</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="345" data-nake-ko="학성">학성</a></td>
+<td class="aws-table-col-default">109</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-1.7</td>
+<td class="aws-table-col-default">-1.7</td>
+<td class="aws-table-col-default">남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.3</span></td>
+<td class="aws-table-col-default">69</td>
+<td title="강원특별자치도 원주시 학성동" class="aws-table-col-auto"><span>강원특별자치도 원주시 학성동</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">346</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="346" data-nake-ko="강릉구정">강릉구정</a></td>
+<td class="aws-table-col-default">53</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">0.8</td>
+<td class="aws-table-col-default">-3.3</td>
+<td class="aws-table-col-default">서북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">3.9</span></td>
+<td class="aws-table-col-default">45</td>
+<td title="강원특별자치도 강릉시 구정면 학산리" class="aws-table-col-auto"><span>강원특별자치도 강릉시 구정면 학산리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">347</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="347" data-nake-ko="귀래">귀래</a></td>
+<td class="aws-table-col-default">152</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-1.2</td>
+<td class="aws-table-col-default">-1.2</td>
+<td class="aws-table-col-default">북북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.1</span></td>
+<td class="aws-table-col-default">68</td>
+<td title="강원특별자치도 원주시 귀래면 귀래리" class="aws-table-col-auto"><span>강원특별자치도 원주시 귀래면 귀래리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">348</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="348" data-nake-ko="하조대">하조대</a></td>
+<td class="aws-table-col-default">6</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">0.2</td>
+<td class="aws-table-col-default">-3.0</td>
+<td class="aws-table-col-default">서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">2.7</span></td>
+<td class="aws-table-col-default">43</td>
+<td title="강원특별자치도 양양군 현북면 하광정리" class="aws-table-col-auto"><span>강원특별자치도 양양군 현북면 하광정리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">349</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="349" data-nake-ko="시동">시동</a></td>
+<td class="aws-table-col-default">275</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-5.3</td>
+<td class="aws-table-col-default">-5.3</td>
+<td class="aws-table-col-default">남동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.1</span></td>
+<td class="aws-table-col-default">77</td>
+<td title="강원특별자치도 홍천군 남면 시동리" class="aws-table-col-auto"><span>강원특별자치도 홍천군 남면 시동리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">350</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="350" data-nake-ko="조침령">조침령</a></td>
+<td class="aws-table-col-default">607</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-5.4</td>
+<td class="aws-table-col-default">-7.9</td>
+<td class="aws-table-col-default">남남동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.5</span></td>
+<td class="aws-table-col-default">61</td>
+<td title="(산지)강원특별자치도 인제군 기린면 진동리" class="aws-table-col-auto"><span>(산지)강원특별자치도 인제군 기린면 진동리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">497</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="497" data-nake-ko="삽당령">삽당령</a></td>
+<td class="aws-table-col-default">660</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-6.3</td>
+<td class="aws-table-col-default">-9.0</td>
+<td class="aws-table-col-default">서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.5</span></td>
+<td class="aws-table-col-default">69</td>
+<td title="(산지)강원특별자치도 강릉시 왕산면 송현리" class="aws-table-col-auto"><span>(산지)강원특별자치도 강릉시 왕산면 송현리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">498</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="498" data-nake-ko="구룡령">구룡령</a></td>
+<td class="aws-table-col-default">1019</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-9.1</td>
+<td class="aws-table-col-default">-11.9</td>
+<td class="aws-table-col-default">남동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.4</span></td>
+<td class="aws-table-col-default">73</td>
+<td title="(산지)강원특별자치도 홍천군 내면 명개리" class="aws-table-col-auto"><span>(산지)강원특별자치도 홍천군 내면 명개리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">517</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="517" data-nake-ko="간성">간성</a></td>
+<td class="aws-table-col-default">6</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">0.1</td>
+<td class="aws-table-col-default">-3.7</td>
+<td class="aws-table-col-default">서북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">3.4</span></td>
+<td class="aws-table-col-default">25</td>
+<td title="강원특별자치도 고성군 간성읍 동호리" class="aws-table-col-auto"><span>강원특별자치도 고성군 간성읍 동호리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">518</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="518" data-nake-ko="해안">해안</a></td>
+<td class="aws-table-col-default">468</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">1.0</td>
+<td class="aws-table-col-default">-4.9</td>
+<td class="aws-table-col-default">-10.5</td>
+<td class="aws-table-col-default">서남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">4.2</span></td>
+<td class="aws-table-col-default">40</td>
+<td title="(산지)강원특별자치도 양구군 해안면 오유리" class="aws-table-col-auto"><span>(산지)강원특별자치도 양구군 해안면 오유리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">519</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="519" data-nake-ko="사내">사내</a></td>
+<td class="aws-table-col-default">298</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">0.5</td>
+<td class="aws-table-col-default">-10.1</td>
+<td class="aws-table-col-default">-10.1</td>
+<td class="aws-table-col-default">북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.6</span></td>
+<td class="aws-table-col-default">87</td>
+<td title="강원특별자치도 화천군 사내면 사창리" class="aws-table-col-auto"><span>강원특별자치도 화천군 사내면 사창리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">520</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="520" data-nake-ko="설악동">설악동</a></td>
+<td class="aws-table-col-default">136</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-0.1</td>
+<td class="aws-table-col-default">-3.9</td>
+<td class="aws-table-col-default">서북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">3.3</span></td>
+<td class="aws-table-col-default">28</td>
+<td title="(산지)강원특별자치도 속초시 설악동" class="aws-table-col-auto"><span>(산지)강원특별자치도 속초시 설악동</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">522</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="522" data-nake-ko="화촌">화촌</a></td>
+<td class="aws-table-col-default">198</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">1.5</td>
+<td class="aws-table-col-default">-7.3</td>
+<td class="aws-table-col-default">-7.3</td>
+<td class="aws-table-col-default">동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.2</span></td>
+<td class="aws-table-col-default">84</td>
+<td title="강원특별자치도 홍천군 화촌면 주음치리" class="aws-table-col-auto"><span>강원특별자치도 홍천군 화촌면 주음치리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">523</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="523" data-nake-ko="주문진">주문진</a></td>
+<td class="aws-table-col-default">9</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-3.8</td>
+<td class="aws-table-col-default">-3.8</td>
+<td class="aws-table-col-default">서남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.7</span></td>
+<td class="aws-table-col-default">62</td>
+<td title="강원특별자치도 강릉시 주문진읍 주문리" class="aws-table-col-auto"><span>강원특별자치도 강릉시 주문진읍 주문리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">524</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="524" data-nake-ko="경포">경포</a></td>
+<td class="aws-table-col-default">4</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">1.4</td>
+<td class="aws-table-col-default">-1.4</td>
+<td class="aws-table-col-default">서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">2.5</span></td>
+<td class="aws-table-col-default">40</td>
+<td title="강원특별자치도 강릉시 운정동" class="aws-table-col-auto"><span>강원특별자치도 강릉시 운정동</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">526</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="526" data-nake-ko="평창">평창</a></td>
+<td class="aws-table-col-default">303</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-2.4</td>
+<td class="aws-table-col-default">-4.5</td>
+<td class="aws-table-col-default">서남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.5</span></td>
+<td class="aws-table-col-default">69</td>
+<td title="강원특별자치도 평창군 평창읍 여만리" class="aws-table-col-auto"><span>강원특별자치도 평창군 평창읍 여만리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">527</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="527" data-nake-ko="신동">신동</a></td>
+<td class="aws-table-col-default">392</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-3.4</td>
+<td class="aws-table-col-default">-6.8</td>
+<td class="aws-table-col-default">서남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">2.3</span></td>
+<td class="aws-table-col-default">76</td>
+<td title="강원특별자치도 정선군 신동읍 예미리" class="aws-table-col-auto"><span>강원특별자치도 정선군 신동읍 예미리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">529</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="529" data-nake-ko="원덕">원덕</a></td>
+<td class="aws-table-col-default">36</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-3.0</td>
+<td class="aws-table-col-default">-3.0</td>
+<td class="aws-table-col-default">동북동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.9</span></td>
+<td class="aws-table-col-default">69</td>
+<td title="강원특별자치도 삼척시 원덕읍 산양리" class="aws-table-col-auto"><span>강원특별자치도 삼척시 원덕읍 산양리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">535</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="535" data-nake-ko="서석">서석</a></td>
+<td class="aws-table-col-default">314</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-8.9</td>
+<td class="aws-table-col-default">-8.9</td>
+<td class="aws-table-col-default">남동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.5</span></td>
+<td class="aws-table-col-default">86</td>
+<td title="강원특별자치도 홍천군 서석면 풍암리" class="aws-table-col-auto"><span>강원특별자치도 홍천군 서석면 풍암리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">536</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="536" data-nake-ko="횡성">횡성</a></td>
+<td class="aws-table-col-default">114</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-4.3</td>
+<td class="aws-table-col-default">-4.3</td>
+<td class="aws-table-col-default">북</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.2</span></td>
+<td class="aws-table-col-default">85</td>
+<td title="강원특별자치도 횡성군 횡성읍 읍하리" class="aws-table-col-auto"><span>강원특별자치도 횡성군 횡성읍 읍하리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">537</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="537" data-nake-ko="임계">임계</a></td>
+<td class="aws-table-col-default">488</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-2.9</td>
+<td class="aws-table-col-default">-5.3</td>
+<td class="aws-table-col-default">남</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.6</span></td>
+<td class="aws-table-col-default">53</td>
+<td title="(산지)강원특별자치도 정선군 임계면 봉산리" class="aws-table-col-auto"><span>(산지)강원특별자치도 정선군 임계면 봉산리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">552</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="552" data-nake-ko="김화">김화</a></td>
+<td class="aws-table-col-default">230</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-8.9</td>
+<td class="aws-table-col-default">-14.1</td>
+<td class="aws-table-col-default">서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">2.9</span></td>
+<td class="aws-table-col-default">89</td>
+<td title="강원특별자치도 철원군 김화읍 청양리" class="aws-table-col-auto"><span>강원특별자치도 철원군 김화읍 청양리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">553</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="553" data-nake-ko="죽정">죽정</a></td>
+<td class="aws-table-col-default">8</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-0.1</td>
+<td class="aws-table-col-default">-2.6</td>
+<td class="aws-table-col-default">북북동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">2</span></td>
+<td class="aws-table-col-default">30</td>
+<td title="강원특별자치도 고성군 현내면 죽정리" class="aws-table-col-auto"><span>강원특별자치도 고성군 현내면 죽정리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">554</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="554" data-nake-ko="미시령">미시령</a></td>
+<td class="aws-table-col-default">772</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">-</span></td>
+<td class="aws-table-col-default">-</td>
+<td title="(산지)강원특별자치도 인제군 북면 용대리" class="aws-table-col-auto"><span>(산지)강원특별자치도 인제군 북면 용대리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">555</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="555" data-nake-ko="화천">화천</a></td>
+<td class="aws-table-col-default">109</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-7.7</td>
+<td class="aws-table-col-default">-11.1</td>
+<td class="aws-table-col-default">북</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.8</span></td>
+<td class="aws-table-col-default">87</td>
+<td title="강원특별자치도 화천군 하남면 거례리" class="aws-table-col-auto"><span>강원특별자치도 화천군 하남면 거례리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">556</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="556" data-nake-ko="양구">양구</a></td>
+<td class="aws-table-col-default">188</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-8.7</td>
+<td class="aws-table-col-default">-8.7</td>
+<td class="aws-table-col-default">남남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.2</span></td>
+<td class="aws-table-col-default">85</td>
+<td title="강원특별자치도 양구군 양구읍 정림리" class="aws-table-col-auto"><span>강원특별자치도 양구군 양구읍 정림리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">557</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="557" data-nake-ko="기린">기린</a></td>
+<td class="aws-table-col-default">292</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-7.5</td>
+<td class="aws-table-col-default">-7.5</td>
+<td class="aws-table-col-default">남</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.5</span></td>
+<td class="aws-table-col-default">84</td>
+<td title="(산지)강원특별자치도 인제군 기린면 현리" class="aws-table-col-auto"><span>(산지)강원특별자치도 인제군 기린면 현리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">558</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="558" data-nake-ko="팔봉">팔봉</a></td>
+<td class="aws-table-col-default">95</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-5.7</td>
+<td class="aws-table-col-default">-5.7</td>
+<td class="aws-table-col-default">동남동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.1</span></td>
+<td class="aws-table-col-default">88</td>
+<td title="강원특별자치도 홍천군 서면 팔봉리" class="aws-table-col-auto"><span>강원특별자치도 홍천군 서면 팔봉리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">559</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="559" data-nake-ko="내면">내면</a></td>
+<td class="aws-table-col-default">575</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-9.0</td>
+<td class="aws-table-col-default">-9.0</td>
+<td class="aws-table-col-default">남</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.6</span></td>
+<td class="aws-table-col-default">83</td>
+<td title="(산지)강원특별자치도 홍천군 내면 창촌리" class="aws-table-col-auto"><span>(산지)강원특별자치도 홍천군 내면 창촌리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">560</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="560" data-nake-ko="진부">진부</a></td>
+<td class="aws-table-col-default">541</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-5.3</td>
+<td class="aws-table-col-default">-5.3</td>
+<td class="aws-table-col-default">서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.8</span></td>
+<td class="aws-table-col-default">70</td>
+<td title="(산지)강원특별자치도 평창군 진부면 상진부리" class="aws-table-col-auto"><span>(산지)강원특별자치도 평창군 진부면 상진부리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">561</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="561" data-nake-ko="청일">청일</a></td>
+<td class="aws-table-col-default">221</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">0.5</td>
+<td class="aws-table-col-default">-7.0</td>
+<td class="aws-table-col-default">-7.0</td>
+<td class="aws-table-col-default">남남동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.2</span></td>
+<td class="aws-table-col-default">88</td>
+<td title="강원특별자치도 횡성군 청일면 유동리" class="aws-table-col-auto"><span>강원특별자치도 횡성군 청일면 유동리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">563</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="563" data-nake-ko="북평">북평</a></td>
+<td class="aws-table-col-default">363</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-1.4</td>
+<td class="aws-table-col-default">-6.1</td>
+<td class="aws-table-col-default">남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">4.1</span></td>
+<td class="aws-table-col-default">56</td>
+<td title="강원특별자치도 정선군 북평면 장열리" class="aws-table-col-auto"><span>강원특별자치도 정선군 북평면 장열리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">566</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="566" data-nake-ko="연곡">연곡</a></td>
+<td class="aws-table-col-default">7</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">1.5</td>
+<td class="aws-table-col-default">-2.0</td>
+<td class="aws-table-col-default">북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">3.3</span></td>
+<td class="aws-table-col-default">38</td>
+<td title="강원특별자치도 강릉시 연곡면 송림리" class="aws-table-col-auto"><span>강원특별자치도 강릉시 연곡면 송림리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">579</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="579" data-nake-ko="하장">하장</a></td>
+<td class="aws-table-col-default">607</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-3.8</td>
+<td class="aws-table-col-default">-6.3</td>
+<td class="aws-table-col-default">동북동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.6</span></td>
+<td class="aws-table-col-default">62</td>
+<td title="(산지)강원특별자치도 삼척시 하장면 장전리" class="aws-table-col-auto"><span>(산지)강원특별자치도 삼척시 하장면 장전리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">580</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="580" data-nake-ko="옥계">옥계</a></td>
+<td class="aws-table-col-default">58</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">1.8</td>
+<td class="aws-table-col-default">1.8</td>
+<td class="aws-table-col-default">남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.3</span></td>
+<td class="aws-table-col-default">41</td>
+<td title="강원특별자치도 강릉시 옥계면 현내리" class="aws-table-col-auto"><span>강원특별자치도 강릉시 옥계면 현내리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">581</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="581" data-nake-ko="상동">상동</a></td>
+<td class="aws-table-col-default">422</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">0.3</td>
+<td class="aws-table-col-default">-5.0</td>
+<td class="aws-table-col-default">-5.0</td>
+<td class="aws-table-col-default">동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.7</span></td>
+<td class="aws-table-col-default">81</td>
+<td title="강원특별자치도 영월군 상동읍 내덕리" class="aws-table-col-auto"><span>강원특별자치도 영월군 상동읍 내덕리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">582</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="582" data-nake-ko="신림">신림</a></td>
+<td class="aws-table-col-default">328</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">0.5</td>
+<td class="aws-table-col-default">-1.6</td>
+<td class="aws-table-col-default">-1.6</td>
+<td class="aws-table-col-default">서북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.2</span></td>
+<td class="aws-table-col-default">64</td>
+<td title="강원특별자치도 원주시 신림면 신림리" class="aws-table-col-auto"><span>강원특별자치도 원주시 신림면 신림리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">583</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="583" data-nake-ko="안흥">안흥</a></td>
+<td class="aws-table-col-default">535</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-4.6</td>
+<td class="aws-table-col-default">-6.8</td>
+<td class="aws-table-col-default">서북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.4</span></td>
+<td class="aws-table-col-default">75</td>
+<td title="강원특별자치도 횡성군 안흥면 소사리" class="aws-table-col-auto"><span>강원특별자치도 횡성군 안흥면 소사리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">585</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="585" data-nake-ko="신남">신남</a></td>
+<td class="aws-table-col-default">236</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-7.2</td>
+<td class="aws-table-col-default">-10.5</td>
+<td class="aws-table-col-default">남</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.8</span></td>
+<td class="aws-table-col-default">82</td>
+<td title="강원특별자치도 인제군 남면 신풍리" class="aws-table-col-auto"><span>강원특별자치도 인제군 남면 신풍리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">586</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="586" data-nake-ko="북산">북산</a></td>
+<td class="aws-table-col-default">226</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">1.0</td>
+<td class="aws-table-col-default">-8.2</td>
+<td class="aws-table-col-default">-11.3</td>
+<td class="aws-table-col-default">북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.6</span></td>
+<td class="aws-table-col-default">79</td>
+<td title="강원특별자치도 춘천시 북산면 추곡리" class="aws-table-col-auto"><span>강원특별자치도 춘천시 북산면 추곡리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">587</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="587" data-nake-ko="방산">방산</a></td>
+<td class="aws-table-col-default">305</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">1.0</td>
+<td class="aws-table-col-default">-10.4</td>
+<td class="aws-table-col-default">-10.4</td>
+<td class="aws-table-col-default">북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.9</span></td>
+<td class="aws-table-col-default">86</td>
+<td title="강원특별자치도 양구군 방산면 송현리" class="aws-table-col-auto"><span>강원특별자치도 양구군 방산면 송현리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">588</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="588" data-nake-ko="남산">남산</a></td>
+<td class="aws-table-col-default">84</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-6.7</td>
+<td class="aws-table-col-default">-6.7</td>
+<td class="aws-table-col-default">동북동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.2</span></td>
+<td class="aws-table-col-default">89</td>
+<td title="강원특별자치도 춘천시 남산면 방곡리" class="aws-table-col-auto"><span>강원특별자치도 춘천시 남산면 방곡리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">591</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="591" data-nake-ko="치악산">치악산</a></td>
+<td class="aws-table-col-default">268</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-3.5</td>
+<td class="aws-table-col-default">-3.5</td>
+<td class="aws-table-col-default">동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.6</span></td>
+<td class="aws-table-col-default">72</td>
+<td title="강원특별자치도 원주시 소초면 학곡리" class="aws-table-col-auto"><span>강원특별자치도 원주시 소초면 학곡리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">592</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="592" data-nake-ko="부론">부론</a></td>
+<td class="aws-table-col-default">53</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-1.2</td>
+<td class="aws-table-col-default">-1.2</td>
+<td class="aws-table-col-default">북</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0</span></td>
+<td class="aws-table-col-default">73</td>
+<td title="강원특별자치도 원주시 부론면 흥호리" class="aws-table-col-auto"><span>강원특별자치도 원주시 부론면 흥호리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">593</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="593" data-nake-ko="양양영덕">양양영덕</a></td>
+<td class="aws-table-col-default">128</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-0.3</td>
+<td class="aws-table-col-default">-5.2</td>
+<td class="aws-table-col-default">남남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">4.8</span></td>
+<td class="aws-table-col-default">45</td>
+<td title="(산지)강원특별자치도 양양군 서면 영덕리" class="aws-table-col-auto"><span>(산지)강원특별자치도 양양군 서면 영덕리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">594</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="594" data-nake-ko="서화">서화</a></td>
+<td class="aws-table-col-default">316</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-7.2</td>
+<td class="aws-table-col-default">-10.4</td>
+<td class="aws-table-col-default">북북동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.7</span></td>
+<td class="aws-table-col-default">73</td>
+<td title="(산지)강원특별자치도 인제군 서화면 서화리" class="aws-table-col-auto"><span>(산지)강원특별자치도 인제군 서화면 서화리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">595</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="595" data-nake-ko="진부령">진부령</a></td>
+<td class="aws-table-col-default">587</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">1.9</td>
+<td class="aws-table-col-default">-5.0</td>
+<td class="aws-table-col-default">-11.1</td>
+<td class="aws-table-col-default">남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">4.9</span></td>
+<td class="aws-table-col-default">47</td>
+<td title="(산지)강원특별자치도 고성군 간성읍 흘리" class="aws-table-col-auto"><span>(산지)강원특별자치도 고성군 간성읍 흘리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">596</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="596" data-nake-ko="오색">오색</a></td>
+<td class="aws-table-col-default">241</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-2.0</td>
+<td class="aws-table-col-default">-6.2</td>
+<td class="aws-table-col-default">서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">3.3</span></td>
+<td class="aws-table-col-default">50</td>
+<td title="(산지)강원특별자치도 양양군 서면 오색리" class="aws-table-col-auto"><span>(산지)강원특별자치도 양양군 서면 오색리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">597</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="597" data-nake-ko="대화">대화</a></td>
+<td class="aws-table-col-default">562</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-5.5</td>
+<td class="aws-table-col-default">-5.5</td>
+<td class="aws-table-col-default">서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.3</span></td>
+<td class="aws-table-col-default">66</td>
+<td title="강원특별자치도 평창군 대화면 신리" class="aws-table-col-auto"><span>강원특별자치도 평창군 대화면 신리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">650</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="650" data-nake-ko="양지">양지</a></td>
+<td class="aws-table-col-default">187</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">1.0</td>
+<td class="aws-table-col-default">-10.8</td>
+<td class="aws-table-col-default">-10.8</td>
+<td class="aws-table-col-default">동남동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.7</span></td>
+<td class="aws-table-col-default">94</td>
+<td title="강원특별자치도 철원군 동송읍 양지리" class="aws-table-col-auto"><span>강원특별자치도 철원군 동송읍 양지리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">651</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="651" data-nake-ko="외촌">외촌</a></td>
+<td class="aws-table-col-default">216</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-12.1</td>
+<td class="aws-table-col-default">-12.1</td>
+<td class="aws-table-col-default">동남동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1</span></td>
+<td class="aws-table-col-default">87</td>
+<td title="강원특별자치도 철원군 철원읍 외촌리" class="aws-table-col-auto"><span>강원특별자치도 철원군 철원읍 외촌리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">660</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="660" data-nake-ko="면온">면온</a></td>
+<td class="aws-table-col-default">533</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">0.5</td>
+<td class="aws-table-col-default">-10.0</td>
+<td class="aws-table-col-default">-10.0</td>
+<td class="aws-table-col-default">북</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.3</span></td>
+<td class="aws-table-col-default">88</td>
+<td title="강원특별자치도 평창군 봉평면 면온리" class="aws-table-col-auto"><span>강원특별자치도 평창군 봉평면 면온리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">661</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="661" data-nake-ko="현내">현내</a></td>
+<td class="aws-table-col-default">5</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-0.5</td>
+<td class="aws-table-col-default">-6.2</td>
+<td class="aws-table-col-default">서남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">6.2</span></td>
+<td class="aws-table-col-default">36</td>
+<td title="강원특별자치도 고성군 현내면 명파리" class="aws-table-col-auto"><span>강원특별자치도 고성군 현내면 명파리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">670</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="670" data-nake-ko="양양">양양</a></td>
+<td class="aws-table-col-default">7</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">0.4</td>
+<td class="aws-table-col-default">-4.0</td>
+<td class="aws-table-col-default">서북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">4.3</span></td>
+<td class="aws-table-col-default">40</td>
+<td title="강원특별자치도 양양군 양양읍 송암리" class="aws-table-col-auto"><span>강원특별자치도 양양군 양양읍 송암리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">671</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="671" data-nake-ko="속초조양">속초조양</a></td>
+<td class="aws-table-col-default">4</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">1.5</td>
+<td class="aws-table-col-default">-3.2</td>
+<td class="aws-table-col-default">서남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">5.3</span></td>
+<td class="aws-table-col-default">27</td>
+<td title="강원특별자치도 속초시 조양동" class="aws-table-col-auto"><span>강원특별자치도 속초시 조양동</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">674</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="674" data-nake-ko="사북">사북</a></td>
+<td class="aws-table-col-default">822</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-5.5</td>
+<td class="aws-table-col-default">-11.2</td>
+<td class="aws-table-col-default">서남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">4.2</span></td>
+<td class="aws-table-col-default">75</td>
+<td title="(산지)강원특별자치도 정선군 사북읍 사북리" class="aws-table-col-auto"><span>(산지)강원특별자치도 정선군 사북읍 사북리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">675</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="675" data-nake-ko="남이섬">남이섬</a></td>
+<td class="aws-table-col-default">52</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-5.2</td>
+<td class="aws-table-col-default">-5.2</td>
+<td class="aws-table-col-default">북북동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0</span></td>
+<td class="aws-table-col-default">82</td>
+<td title="강원특별자치도 춘천시 남산면 방하리" class="aws-table-col-auto"><span>강원특별자치도 춘천시 남산면 방하리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">677</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="677" data-nake-ko="달방댐">달방댐</a></td>
+<td class="aws-table-col-default">120</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">1.0</td>
+<td class="aws-table-col-default">-2.0</td>
+<td class="aws-table-col-default">서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">2.6</span></td>
+<td class="aws-table-col-default">47</td>
+<td title="(산지)강원특별자치도 동해시 신흥동" class="aws-table-col-auto"><span>(산지)강원특별자치도 동해시 신흥동</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">678</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="678" data-nake-ko="강릉성산">강릉성산</a></td>
+<td class="aws-table-col-default">456</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-2.6</td>
+<td class="aws-table-col-default">-8.2</td>
+<td class="aws-table-col-default">서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">5</span></td>
+<td class="aws-table-col-default">55</td>
+<td title="(산지)강원특별자치도 강릉시 성산면 어흘리" class="aws-table-col-auto"><span>(산지)강원특별자치도 강릉시 성산면 어흘리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">679</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="679" data-nake-ko="강릉왕산">강릉왕산</a></td>
+<td class="aws-table-col-default">687</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-5.2</td>
+<td class="aws-table-col-default">-8.2</td>
+<td class="aws-table-col-default">남</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.8</span></td>
+<td class="aws-table-col-default">62</td>
+<td title="(산지)강원특별자치도 강릉시 왕산면 대기리" class="aws-table-col-auto"><span>(산지)강원특별자치도 강릉시 왕산면 대기리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">680</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="680" data-nake-ko="평화">평화</a></td>
+<td class="aws-table-col-default">231</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-8.8</td>
+<td class="aws-table-col-default">-8.8</td>
+<td class="aws-table-col-default">남</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.6</span></td>
+<td class="aws-table-col-default">85</td>
+<td title="강원특별자치도 화천군 화천읍 동촌리" class="aws-table-col-auto"><span>강원특별자치도 화천군 화천읍 동촌리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">681</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="681" data-nake-ko="간동">간동</a></td>
+<td class="aws-table-col-default">201</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">2.5</td>
+<td class="aws-table-col-default">-8.5</td>
+<td class="aws-table-col-default">-8.5</td>
+<td class="aws-table-col-default">북동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.2</span></td>
+<td class="aws-table-col-default">78</td>
+<td title="강원특별자치도 화천군 간동면 유촌리" class="aws-table-col-auto"><span>강원특별자치도 화천군 간동면 유촌리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">682</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="682" data-nake-ko="임남">임남</a></td>
+<td class="aws-table-col-default">1062</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">1.5</td>
+<td class="aws-table-col-default">-10.5</td>
+<td class="aws-table-col-default">-18.3</td>
+<td class="aws-table-col-default">서북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">5.3</span></td>
+<td class="aws-table-col-default">59</td>
+<td title="강원특별자치도 철원군 임남면 수동리" class="aws-table-col-auto"><span>강원특별자치도 철원군 임남면 수동리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">695</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="695" data-nake-ko="광덕산">광덕산</a></td>
+<td class="aws-table-col-default">1050</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">2.8</td>
+<td class="aws-table-col-default">-11.3</td>
+<td class="aws-table-col-default">-20.1</td>
+<td class="aws-table-col-default">북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">6.4</span></td>
+<td class="aws-table-col-default">76</td>
+<td title="강원특별자치도 화천군 사내면 광덕리" class="aws-table-col-auto"><span>강원특별자치도 화천군 사내면 광덕리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">696</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="696" data-nake-ko="신기">신기</a></td>
+<td class="aws-table-col-default">83</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">1.2</td>
+<td class="aws-table-col-default">-4.2</td>
+<td class="aws-table-col-default">남남동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">6.6</span></td>
+<td class="aws-table-col-default">42</td>
+<td title="(산지)강원특별자치도 삼척시 신기면 신기리" class="aws-table-col-auto"><span>(산지)강원특별자치도 삼척시 신기면 신기리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">874</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="874" data-nake-ko="동송">동송</a></td>
+<td class="aws-table-col-default">163</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">0.5</td>
+<td class="aws-table-col-default">-9.7</td>
+<td class="aws-table-col-default">-9.7</td>
+<td class="aws-table-col-default">서남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">0.5</span></td>
+<td class="aws-table-col-default">88</td>
+<td title="강원특별자치도 철원군 동송읍 상노리" class="aws-table-col-auto"><span>강원특별자치도 철원군 동송읍 상노리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">875</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="875" data-nake-ko="설악산">설악산</a></td>
+<td class="aws-table-col-default">1596</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">1.0</td>
+<td class="aws-table-col-default">-14.3</td>
+<td class="aws-table-col-default">-22.4</td>
+<td class="aws-table-col-default">남</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">4.5</span></td>
+<td class="aws-table-col-default">66</td>
+<td title="(산지)강원특별자치도 양양군 서면 오색리" class="aws-table-col-auto"><span>(산지)강원특별자치도 양양군 서면 오색리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">876</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="876" data-nake-ko="삼척">삼척</a></td>
+<td class="aws-table-col-default">57</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">0.5</td>
+<td class="aws-table-col-default">0.5</td>
+<td class="aws-table-col-default">서북서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.1</span></td>
+<td class="aws-table-col-default">42</td>
+<td title="강원특별자치도 삼척시 교동" class="aws-table-col-auto"><span>강원특별자치도 삼척시 교동</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">877</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="877" data-nake-ko="문막">문막</a></td>
+<td class="aws-table-col-default">59</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">0.5</td>
+<td class="aws-table-col-default">-0.8</td>
+<td class="aws-table-col-default">-3.8</td>
+<td class="aws-table-col-default">서남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">2.3</span></td>
+<td class="aws-table-col-default">62</td>
+<td title="강원특별자치도 원주시 문막읍 취병리" class="aws-table-col-auto"><span>강원특별자치도 원주시 문막읍 취병리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">878</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="878" data-nake-ko="도계">도계</a></td>
+<td class="aws-table-col-default">817</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-5.5</td>
+<td class="aws-table-col-default">-8.4</td>
+<td class="aws-table-col-default">남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.7</span></td>
+<td class="aws-table-col-default">69</td>
+<td title="(산지)강원특별자치도 삼척시 도계읍 황조리" class="aws-table-col-auto"><span>(산지)강원특별자치도 삼척시 도계읍 황조리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">970</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="970" data-nake-ko="철원장흥">철원장흥</a></td>
+<td class="aws-table-col-default">179</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-8.6</td>
+<td class="aws-table-col-default">-8.6</td>
+<td class="aws-table-col-default">북</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">1.1</span></td>
+<td class="aws-table-col-default">83</td>
+<td title="강원특별자치도 철원군 동송읍 장흥리" class="aws-table-col-auto"><span>강원특별자치도 철원군 동송읍 장흥리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">978</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="978" data-nake-ko="춘천신북">춘천신북</a></td>
+<td class="aws-table-col-default">165</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">3.2</td>
+<td class="aws-table-col-default">-4.4</td>
+<td class="aws-table-col-default">-8.4</td>
+<td class="aws-table-col-default">북북동</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">2.6</span></td>
+<td class="aws-table-col-default">75</td>
+<td title="강원특별자치도 춘천시 신북읍 유포리" class="aws-table-col-auto"><span>강원특별자치도 춘천시 신북읍 유포리</span></td>
+</tr>
+<tr>
+<td class="aws-table-col-default">997</td>
+<td class="aws-table-col-default SP01"><a href="#" data-role="aws-data-item-select" data-aws-id="997" data-nake-ko="삼척흥전">삼척흥전</a></td>
+<td class="aws-table-col-default">335</td>
+<!--<td th:text="${ item.awsPty }" class="aws-table-col-default" th:classappend="${ #strings.equals(item.awsPty, '유') ? 'pty-on' : 'pty-off' }">강수<br/>유무</td>-->
+<td class="aws-table-col-default">-</td>
+<td class="aws-table-col-default">-2.2</td>
+<td class="aws-table-col-default">-5.0</td>
+<td class="aws-table-col-default">남서</td>
+<td class="aws-table-col-default"><span data-role="aws-wind-speed-value">2</span></td>
+<td class="aws-table-col-default">51</td>
+<td title="강원특별자치도 삼척시 도계음 흥전리" class="aws-table-col-auto"><span>강원특별자치도 삼척시 도계음 흥전리</span></td>
+</tr>
+</tbody>
+</table>

@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { buildCountry, toGeoJSON, SCHEMA } from './core/build.mjs';
+import { runUnits } from './core/detail.mjs';
 import { WEATHER, TEMP_BINS, NO_DATA_COLOR } from './core/weather.mjs';
 import { buildFacts } from './summary/facts.mjs';
 import { writeSummary } from './summary/claude.mjs';
@@ -33,6 +34,8 @@ export async function runCountry(cfg, { out, now = Date.now(), io, summary } = {
   else doc.summary = { observed_at: doc.observed_at, ...(await writeSummary(facts, stationNames(cfg), summary)), key };
   await save(`${dir}/latest.json`, doc);
   await save(`${dir}/latest.geojson`, toGeoJSON(doc));
+  // 촘촘한 단위는 따로 모은다. 여기서 실패해도 위의 전국 자료는 이미 저장됐다.
+  if (cfg.units) try { doc.detail = await runUnits(cfg, { dir, now, io, doc, readJson, save }); } catch (e) { doc.detail = { error: String(e.message).slice(0, 200) }; }
   return doc;
 }
 export async function runAll({ out = 'out', only, countries, ...opt } = {}) {
@@ -43,7 +46,7 @@ export async function runAll({ out = 'out', only, countries, ...opt } = {}) {
   await mkdir(`${out}/v1`, { recursive: true });
   await save(`${out}/v1/index.json`, {
     schema: SCHEMA, generated_at: new Date(now).toISOString(), interval_min: 60,
-    countries: docs.map((d) => ({ code: d.country, name: d.name, status: d.status, observed_at: d.observed_at, fresh_until: d.fresh_until, stale_after: d.stale_after, hide_after: d.hide_after, coverage: d.coverage, data: `${d.country}/latest.json`, geojson: `${d.country}/latest.geojson`, attribution: d.attribution })),
+    countries: docs.map((d) => ({ code: d.country, name: d.name, status: d.status, observed_at: d.observed_at, fresh_until: d.fresh_until, stale_after: d.stale_after, hide_after: d.hide_after, coverage: d.coverage, data: `${d.country}/latest.json`, geojson: `${d.country}/latest.geojson`, attribution: d.attribution, ...(d.detail?.levels && { levels: `${d.country}/levels.json` }) })),
     legend: { weather: WEATHER, temp_c: TEMP_BINS, no_data: NO_DATA_COLOR },
   });
   return docs;
@@ -54,9 +57,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.ar
     console.log(`${d.name} ${d.status} 관측 ${d.observed_at ?? '없음'} 전체 ${d.coverage.total} / 최신 ${d.coverage.fresh} / 늦음 ${d.coverage.late} / 오래됨 ${d.coverage.stale} / 없음 ${d.coverage.missing} 요약:${d.summary?.written_by ?? '-'}`);
     for (const s of d.sources) console.log(`  ${s.id}: ${s.ok ? `받음 ${s.count}곳` : `실패 ${s.error}`}`);
     for (const p of d.problems) console.log(`  ! ${p}`);
+    if (d.detail?.error) console.log(`  !! 촘촘한 단위 실패: ${d.detail.error}`);
+    else if (d.detail) {
+      const c = d.detail.coverage;
+      console.log(`  관측소 ${c.total}곳: 최신 ${c.fresh} / 늦음 ${c.late} / 오래됨 ${c.stale} / 없음 ${c.missing}, 관측 ${d.detail.observed_at}`);
+      for (const l of d.detail.levels) console.log(`  ${l.name} ${l.units}개: 잰 값 ${l.basis.measured} / 어림 ${l.basis.estimated} / 없음 ${l.basis.none}`);
+      for (const p of d.detail.problems.slice(0, 15)) console.log(`  ! ${p}`);
+    }
     if (d.summary?.rejected) console.log(`  AI 문장 버림: ${d.summary.rejected.join(' / ')}`);
     if (d.summary?.ai_error) console.log(`  AI 요약 실패: ${d.summary.ai_error}`);
   }
   // 하나도 못 모은 나라가 있으면 실행을 실패로 표시한다(결과 파일은 이미 저장됨)
-  if (docs.some((d) => !d.collected)) process.exitCode = 2;
+  if (docs.some((d) => !d.collected || d.detail?.error || d.detail?.collected === false)) process.exitCode = 2;
 }

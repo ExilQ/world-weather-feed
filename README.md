@@ -81,7 +81,9 @@ node src/run.mjs                          # 실제 수집 (결과는 out/)
 node tools/replay.mjs 20261228-20 sample   # 저장한 원문으로 다시 돌리기
 ```
 경계를 새로 만들 때: 원본 GeoJSON을 mapshaper로 단순화한 뒤 `tools/build_units_kr.py`를 돌린다.
-`.github/workflows/hourly.yml`이 매시 14분과 44분에 돌고 결과를 `data` 가지에 최신본 하나로 올린다. 공개 저장소는 60일 동안 활동이 없으면 GitHub이 예약 실행을 끈다.
+1시간마다 도는 실행은 Railway가 맡는다. `Dockerfile`이 `src/railway.mjs`를 한 번 돌리고 끝나며, 결과를 `data` 가지에 최신본 하나로 올린다. 올리려면 Railway 환경 변수 `DATA_PUSH_TOKEN`에 이 저장소만 고를 수 있고 Contents 쓰기만 되는 GitHub 열쇠가 있어야 한다. 없으면 모으기만 하고 올리지 않는다. 그사이 더 새 결과가 올라와 있으면 덮지 않는다.
+
+`.github/workflows/hourly.yml`은 예비다. 매시 14분과 44분으로 잡혀 있지만 GitHub이 자주 건너뛴다. 공개 저장소는 60일 동안 활동이 없으면 GitHub이 예약 실행을 끈다.
 
 ## 나라 더하기
 `src/countries/코드/index.mjs`를 하나 만든다. 한국 파일은 건드리지 않는다. `src/adapters/metar.mjs`를 쓰면 전 세계 공항 관측으로 바로 시작할 수 있다. 일본이 본보기로 들어 있고 꺼져 있다.

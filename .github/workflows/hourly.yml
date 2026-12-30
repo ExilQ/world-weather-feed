@@ -5,7 +5,7 @@ on:
     - cron: '14,44 * * * *'
   workflow_dispatch:
     inputs:
-      fill: { description: '이번에 채울 지난 시각 수', default: '4' }
+      fill: { description: '이번에 채울 지난 시각 수', default: '10' }
 permissions:
   contents: write
 concurrency:
@@ -34,7 +34,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OUT_DIR: out
-          HISTORY_PER_RUN: ${{ inputs.fill || '4' }}
+          HISTORY_PER_RUN: ${{ inputs.fill || '10' }}
         run: node src/run.mjs
       - name: 결과 올리기 (data 가지에 최신본 하나만)
         run: |
